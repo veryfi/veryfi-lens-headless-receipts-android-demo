@@ -256,7 +256,7 @@ class CaptureActivity : AppCompatActivity() {
             }
 
             override fun veryfiLensUpdate(json: JSONObject) {
-                drawCorners(json)
+                if (json.has(RECTANGLES)) drawCorners(json)
             }
         })
     }
@@ -270,8 +270,8 @@ class CaptureActivity : AppCompatActivity() {
     }
 
     private fun drawCorners(json: JSONObject) {
+        val rectangles = json.getJSONArray(RECTANGLES) ?: return
         viewBinding.relativeLayout.removeAllViews()
-        val rectangles = json.getJSONArray(RECTANGLES)
         if (rectangles.length() == 0) return
 
         for (i in 0 until rectangles.length()) {
